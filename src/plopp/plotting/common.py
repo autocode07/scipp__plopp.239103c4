@@ -127,13 +127,10 @@ def check_not_binned(da: sc.DataArray):
     da:
         The data array to be plotted.
     """
-    if da.bins is not None:
-        params = ', '.join([f'{dim}=100' for dim in da.dims])
-        raise ValueError(
-            "Cannot plot binned data, it must be histogrammed first, "
-            f"e.g., using ``da.hist()`` or da.hist({params})``."
-            "See https://scipp.github.io/generated/functions/scipp.hist.html for "
-            "more details."
+    if hasattr(da, 'bins') and da.bins is not None:
+        raise TypeError(
+            "Plopp cannot plot binned data. Please histogram the data first using "
+            "sc.bin() or convert to dense data."
         )
 
 
