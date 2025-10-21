@@ -21,7 +21,7 @@ def _none_if_not_finite(x: float | None) -> float | int | None:
     return x if np.isfinite(x) else None
 
 
-class GraphicalView(View):
+class GraphicalView():
     """
     Base class for graphical 1d and 2d views.
     It is used to represent line plots, scatter plots, and image plots (heatmaps).
@@ -229,7 +229,7 @@ class GraphicalView(View):
             self.colormapper.autoscale()
         self.autoscale()
 
-    def render(self) -> None:
+    def render(self) ->None:
         """
         At the end of figure creation, this function is called to request data from
         all parent nodes and draw the figure.
@@ -238,12 +238,8 @@ class GraphicalView(View):
         Note that this function makes multiple draw calls to the canvas, and should thus
         note be called with a too high frequency.
         """
-        old = self._autoscale
-        self._autoscale = False
-        super().render()
-        self.fit_to_data()
-        self.canvas.draw()
-        self._autoscale = old
+        """TODO: Implement this function"""
+        pass
 
     def remove(self, key: str) -> None:
         """
@@ -255,6 +251,10 @@ class GraphicalView(View):
             The id of the object to be removed.
         """
         self.artists[key].remove()
+        del self.artists[key]
+        self.canvas.update_legend()
+        self.fit_to_data()
+        self.canvas.draw()
         del self.artists[key]
         self.canvas.update_legend()
         self.fit_to_data()
