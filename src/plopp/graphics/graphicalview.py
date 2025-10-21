@@ -229,7 +229,7 @@ class GraphicalView(View):
             self.colormapper.autoscale()
         self.autoscale()
 
-    def render(self) -> None:
+    def render(self) ->None:
         """
         At the end of figure creation, this function is called to request data from
         all parent nodes and draw the figure.
@@ -238,12 +238,18 @@ class GraphicalView(View):
         Note that this function makes multiple draw calls to the canvas, and should thus
         note be called with a too high frequency.
         """
-        old = self._autoscale
-        self._autoscale = False
-        super().render()
+        # Request data from all parent nodes
+        data = self.request()
+    
+        # Update the view with the requested data
+        if data:
+            self.update(data)
+    
+        # Fit to data (autoscale axes and colormapper)
         self.fit_to_data()
+    
+        # Draw the canvas
         self.canvas.draw()
-        self._autoscale = old
 
     def remove(self, key: str) -> None:
         """
